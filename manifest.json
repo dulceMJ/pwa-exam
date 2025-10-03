@@ -1,0 +1,20 @@
+{
+  "name": "Mi Universidad",
+  "short_name": "Universidad",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "backgroud": "#0000",
+  "theme_color": "#fff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+        "src": "icon-540.pg",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

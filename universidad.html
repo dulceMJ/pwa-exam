@@ -1,0 +1,59 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Universidad</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#003366">
+
+
+</head>
+<body>
+  <!-- App Shell fijo -->
+  <header>Mi Universidad</header>
+  
+  <nav>
+    <ul>
+      <li><a href="#" onclick="loadContent('inicio')">Inicio</a></li>
+      <li><a href="#" onclick="loadContent('materias')">Materias</a></li>
+      <li><a href="#" onclick="loadContent('horarios')">Horarios</a></li>
+      <li><a href="#" onclick="loadContent('perfil')">Perfil</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenedor dinámico -->
+  <main id="content">
+    <p>Bienvenido a la aplicación "Mi Universidad".</p>
+  </main>
+
+  <footer>Universidad XYZ – 2025</footer>
+
+  <script>
+    async function loadContent(section) {
+      const content = document.getElementById("content");
+
+      if (section === "materias") {
+        const res = await fetch("datos.json");
+        const materias = await res.json();
+        content.innerHTML = "<h2>Materias Inscritas</h2><ul>" + 
+          materias.map(m => `<li>${m.nombre} - ${m.profesor}</li>`).join("") + 
+          "</ul>";
+      } else if (section === "horarios") {
+        content.innerHTML = "<h2>Horarios</h2><p>Lunes a Viernes - 8am a 2pm</p>";
+      } else if (section === "perfil") {
+        content.innerHTML = "<h2>Perfil del Estudiante</h2><p>Nombre: Juan Pérez</p>";
+      } else {
+        content.innerHTML = "<h2>Inicio</h2><p>Bienvenido a tu portal universitario.</p>";
+      }
+    }
+
+    // Registrar Service Worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
